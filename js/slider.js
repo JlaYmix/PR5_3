@@ -1,4 +1,7 @@
 'use strict';
+<<<<<<< HEAD
+
+>>>>>>> d109b2cb85023a4cba5d2ba48d6eea21d1144f72
 function initPromoSlider() {
   if (typeof Swiper === 'undefined') {
     console.warn('Swiper.js не завантажено');
