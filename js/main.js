@@ -21,6 +21,18 @@ const restaurantCategory = document.querySelector('.restaurant-category');
 
 let login = localStorage.getItem('login');
 let pendingRestaurant = null;
+let restaurants = [];
+let currentMenu = null;
+
+async function getData(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Помилка за адресою ${url}, статус ${response.status}`);
+  }
+
+  return response.json();
+}
 
 window.disableScroll = function () {
   document.body.dbScrollY = window.scrollY;
@@ -158,12 +170,12 @@ function createCardRestaurant(restaurant, index) {
     <div class="card-text">
       <div class="card-heading">
         <h3 class="card-title">${restaurant.name}</h3>
-        <span class="card-tag tag">${restaurant.time}</span>
+        <span class="card-tag tag">${restaurant.time_of_delivery} хвилин</span>
       </div>
       <div class="card-info">
-        <div class="rating">${restaurant.rating}</div>
-        <div class="price">${restaurant.price}</div>
-        <div class="category">${restaurant.category}</div>
+        <div class="rating">${restaurant.stars}</div>
+        <div class="price">від ${restaurant.price} ₴</div>
+        <div class="category">${restaurant.kitchen}</div>
       </div>
     </div>
   `);
@@ -182,7 +194,7 @@ function createCardGood(good) {
         <h3 class="card-title card-title-reg">${good.name}</h3>
       </div>
       <div class="card-info">
-        <div class="ingredients">${good.ingredients}</div>
+        <div class="ingredients">${good.description}</div>
       </div>
       <div class="card-buttons">
         <button class="button button-primary button-add-cart">
@@ -197,25 +209,39 @@ function createCardGood(good) {
   cardsMenu.insertAdjacentElement('beforeend', card);
 }
 
-function openRestaurant(index) {
+async function openRestaurant(index) {
   const restaurant = restaurants[index];
 
   cardsMenu.textContent = '';
   restaurantTitle.textContent = restaurant.name;
-  restaurantRating.textContent = restaurant.rating;
-  restaurantPrice.textContent = restaurant.price;
-  restaurantCategory.textContent = restaurant.category;
-
-  restaurant.menu.forEach(createCardGood);
+  restaurantRating.textContent = restaurant.stars;
+  restaurantPrice.textContent = `від ${restaurant.price} ₴`;
+  restaurantCategory.textContent = restaurant.kitchen;
 
   containerPromo.classList.add('hide');
   restaurantsSection.classList.add('hide');
   menu.classList.remove('hide');
   window.scrollTo(0, 0);
+
+  currentMenu = restaurant.products;
+
+  try {
+    const goods = await getData(`db/${restaurant.products}`);
+
+    if (currentMenu === restaurant.products) {
+      cardsMenu.textContent = '';
+      goods.forEach(createCardGood);
+    }
+  } catch (error) {
+    console.error(error);
+    cardsMenu.textContent = 'Не вдалося завантажити меню';
+  }
 }
 
 function showMain() {
+  currentMenu = null;
   containerPromo.classList.remove('hide');
+  if (window.promoSwiper) window.promoSwiper.update();
   restaurantsSection.classList.remove('hide');
   menu.classList.add('hide');
   cardsMenu.textContent = '';
@@ -239,12 +265,18 @@ function openGoods(event) {
   openRestaurant(restaurant.dataset.index);
 }
 
-function init() {
-  cardsRestaurants.textContent = '';
-  restaurants.forEach(createCardRestaurant);
-
+async function init() {
   cardsRestaurants.addEventListener('click', openGoods);
   logo.addEventListener('click', showMain);
+
+  try {
+    restaurants = await getData('db/partners.json');
+    cardsRestaurants.textContent = '';
+    restaurants.forEach(createCardRestaurant);
+  } catch (error) {
+    console.error(error);
+    cardsRestaurants.textContent = 'Не вдалося завантажити ресторани';
+  }
 }
 
 init();

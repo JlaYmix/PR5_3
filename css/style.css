@@ -160,18 +160,30 @@ button {
     font-size: 18px;
 }
 
-.promo-slider {
+.promo-swiper {
+    margin-bottom: 56px;
+    border-radius: 10px;
+}
 
-    width: 600px;
-    height: 300px;
+.promo-swiper .swiper-slide {
+    height: auto;
+    box-sizing: border-box;
+}
 
+.promo-swiper .swiper-button-prev,
+.promo-swiper .swiper-button-next {
+    color: #302c34;
+    transform: scale(0.6);
+}
+
+.promo-swiper .swiper-pagination-bullet-active {
+    background: #302c34;
 }
 
 .promo {
     box-shadow: 0 7px 12px rgba(158, 158, 163, 0.1);
     border-radius: 10px;
     padding: 68px 70px;
-    margin-bottom: 56px;
 }
 
 .pizza {
