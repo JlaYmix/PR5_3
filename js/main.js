@@ -216,6 +216,7 @@ function openRestaurant(index) {
 
 function showMain() {
   containerPromo.classList.remove('hide');
+  if (window.promoSwiper) window.promoSwiper.update();
   restaurantsSection.classList.remove('hide');
   menu.classList.add('hide');
   cardsMenu.textContent = '';
