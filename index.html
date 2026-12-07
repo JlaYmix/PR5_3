@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Delivery Food — доставка їжі додому</title>
 	<link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap&subset=cyrillic" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 	<link rel="stylesheet" href="css/normalize.css" />
 	<link rel="stylesheet" href="css/style.css" />
 </head>
@@ -40,12 +41,37 @@
 	<main class="main">
 		<div class="container">
 			<section class="container-promo">
-				<section class="promo pizza">
-					<h1 class="promo-title">Онлайн-сервіс <br />доставки їжі додому</h1>
-					<p class="promo-text">
-						Страви з улюбленого ресторану привезе кур'єр
-					</p>
-				</section>
+				<div class="swiper promo-swiper">
+					<div class="swiper-wrapper">
+						<section class="swiper-slide promo pizza">
+							<h1 class="promo-title">Онлайн-сервіс <br />доставки їжі додому</h1>
+							<p class="promo-text">
+								Страви з улюбленого ресторану привезе кур'єр
+							</p>
+						</section>
+						<section class="swiper-slide promo kebab">
+							<h1 class="promo-title">Шашлики <br />зі знижкою 15%</h1>
+							<p class="promo-text">
+								Закажіть шашлики у будь-якому ресторані та отримайте знижку на перше замовлення
+							</p>
+						</section>
+						<section class="swiper-slide promo vegetables">
+							<h1 class="promo-title">Знижка 20% <br />на овочеві страви</h1>
+							<p class="promo-text">
+								Страву з ресторану привезуть гарячою та свіжою
+							</p>
+						</section>
+						<section class="swiper-slide promo sushi">
+							<h1 class="promo-title">Суші-сети <br />зі знижкою 10%</h1>
+							<p class="promo-text">
+								Замовте сет від 1000 ₴ — доставка безкоштовна
+							</p>
+						</section>
+					</div>
+					<div class="swiper-button-prev"></div>
+					<div class="swiper-button-next"></div>
+					<div class="swiper-pagination"></div>
+				</div>
 			</section>
 			<section class="restaurants">
 				<div class="section-heading">
@@ -165,7 +191,9 @@
 			</form>
 		</div>
 	</div>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 	<script src="js/data.js"></script>
+	<script src="js/slider.js"></script>
 	<script src="js/main.js"></script>
 </body>
 
